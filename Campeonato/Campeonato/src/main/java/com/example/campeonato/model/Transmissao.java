@@ -1,9 +1,18 @@
+
 package com.example.campeonato.model;
 
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "transmissoes")
+@Table(
+    name = "transmissoes",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uk_transmissao_partida_emissora",
+            columnNames = {"id_partida", "id_emissora"}
+        )
+    }
+)
 public class Transmissao {
 
     @Id
@@ -24,7 +33,6 @@ public class Transmissao {
     @JoinColumn(name = "id_emissora", nullable = false)
     private Emissora emissora;
 
-    // Construtor sem Nada
     public Transmissao() {
     }
 
@@ -58,3 +66,4 @@ public class Transmissao {
         this.emissora = emissora;
     }
 }
+

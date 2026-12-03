@@ -1,3 +1,4 @@
+
 package com.example.campeonato.model;
 
 import jakarta.persistence.*;
@@ -32,22 +33,21 @@ public class Partida {
     @JoinColumn(name = "id_campeonato", nullable = false)
     private Campeonato campeonato;
 
-    // Relação com Time mandante
+    // Time de Casa
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_time_mandante", nullable = false)
     private Time timeMandante;
 
-    // Relação com Time visitante
+    // Time de Fora
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_time_visitante", nullable = false)
     private Time timeVisitante;
 
-    // Relação com Estadio
+    // Estadio da partida
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_estadio", nullable = false)
     private Estadio estadio;
 
-    // Construtor sem Nada
     public Partida() {
     }
 
@@ -129,3 +129,4 @@ public class Partida {
         this.estadio = estadio;
     }
 }
+

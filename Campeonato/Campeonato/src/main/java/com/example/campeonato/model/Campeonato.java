@@ -30,7 +30,6 @@ public class Campeonato {
     @Column(name = "data_fim")
     private LocalDate dataFim;
 
-    // Construtor sem Nada
     public Campeonato() {
     }
 

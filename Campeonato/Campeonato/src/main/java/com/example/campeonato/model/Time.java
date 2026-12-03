@@ -26,11 +26,10 @@ public class Time {
     private Campeonato campeonato;
 
     // Relação com Tecnico
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id_tecnico", nullable = false, unique = true)
+    @OneToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "id_tecnico", unique = true)
     private Tecnico tecnico;
 
-    // Construtor sem Nada
     public Time() {
     }
 

@@ -4,7 +4,16 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "jogadores")
+@Table(
+    name = "jogadores",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uk_jogador_time_numero",
+            columnNames = {"id_time", "numero_camisa"}
+        )
+    }
+)
+
 public class Jogador {
 
     @Id
@@ -29,7 +38,6 @@ public class Jogador {
     @JoinColumn(name = "id_time", nullable = false)
     private Time time;
 
-    // Construtor sem Nada
     public Jogador() {
     }
 
