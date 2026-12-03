@@ -50,8 +50,9 @@ public class PartidaService {
         // Busca a partida
         Partida partida = partidaRepository.findById(idPartida)
                 .orElseThrow(() ->
-                    new IllegalArgumentException("Partida não encontrada.")
-                );
+                 new NoSuchElementException(
+                    "Partida não encontrada.")
+            );
 
         // Verifica se os dados foram enviados ao sistema
         if (dados == null || dados.getGols() == null) {
