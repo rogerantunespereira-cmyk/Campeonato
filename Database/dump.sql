@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS equipes (
     id_campeonato INT NOT NULL,
     pais VARCHAR(255),
     cidade VARCHAR(255),
-    divisao VARCHAR(255)
+    divisao VARCHAR(255),
 
     PRIMARY KEY (id_time),
 
@@ -224,56 +224,16 @@ VALUES
 ('Campeonato Brasileiro', 2026, 'Pontos corridos', 'EM_ANDAMENTO', '2026-01-15', '2026-12-15');
 
 INSERT INTO tecnicos (nome, nacionalidade) VALUES
-('Carlos Oliveira', 'Espanhola'),
-('Roger Antunes', 'Espanhola'),
-('Markus Schneider', 'Alemã'),
-('Hans Müller', 'Alemã'),
-('James Wilson', 'Inglesa'),
-('Thomas Brown', 'Inglesa'),
-('Marco Rossi', 'Italiana'),
-('Giovanni Bianchi', 'Italiana'),
-('Pierre Dubois', 'Francesa'),
-('João Xavier', 'Portuguesa'),
-('Ricardo Almeida', 'Brasileira'),
-('Diego Fernández', 'Argentina'),
-('Oliver Smith', 'Inglesa'),
-('Klaus Weber', 'Alemã'),
-('Lorenzo Romano', 'Italiana'),
-('Javier García', 'Espanhola'),
-('William Taylor', 'Inglesa'),
-('Stefan Fischer', 'Alemã'),
-('Gabriel Souza', 'Brasileira'),
-('André Costa', 'Brasileira');
-
+('Clarence Seedorf', 'Holandês'),
+('Leonardo Jardim', 'Português'),
+('Dorival Junior', 'Brasileiro'),
+('Artur Jorge', 'Português'),
+('Diego Souza', 'Brasileiro');
 INSERT INTO equipes
 (nome_time, sigla, cidade, id_campeonato, id_tecnico, pais, divisao)
 VALUES
-('Real Madrid', 'RMA', 'Madrid', 1, 1, 'Espanha', 1),
-('Barcelona', 'BAR', 'Barcelona', 1, 2, 'Espanha', 1),
-('Bayern de Munique', 'BAY', 'Munique', 1, 3, 'Alemanha', 1),
-('Borussia Dortmund', 'BVB', 'Dortmund', 1, 4, 'Alemanha', 1),
-('Manchester City', 'MCI', 'Manchester', 1, 5, 'Inglaterra', 1),
-('Liverpool', 'LIV', 'Liverpool', 1, 6, 'Inglaterra', 1),
-('Juventus', 'JUV', 'Turim', 1, 7, 'Itália', 1),
-('Milan', 'MIL', 'Milão', 1, 8, 'Itália', 1),
-('PSG', 'PSG', 'Paris', 1, 9, 'França', 1),
-('Benfica', 'BEN', 'Lisboa', 1, 10, 'Portugal', 1),
-('Santos Laguna', 'SLA', 'Torreón', 1, 11, 'México', 1),
-('Boca Juniors', 'BOC', 'Buenos Aires', 1, 12, 'Argentina', 1),
-('Sunderland', 'SUN', 'Sunderland', 1, 13, 'Inglaterra', 2),
-('Schalke 04', 'S04', 'Gelsenkirchen', 1, 14, 'Alemanha', 2),
-('Sampdoria', 'SAM', 'Gênova', 1, 15, 'Itália', 2),
-('Deportivo La Coruña', 'DEP', 'La Coruña', 1, 16, 'Espanha', 2),
-('Leicester City', 'LEI', 'Leicester', 1, 17, 'Inglaterra', 2),
-('Hamburgo', 'HSV', 'Hamburgo', 1, 18, 'Alemanha', 1),
-('Santos', 'SAN', 'Santos', 1, 19, 'Brasil', 1),
-('Coritiba', 'CFC', 'Curitiba', 1, 20, 'Brasil', 2);
-
-UPDATE times
-SET
-    nome_time = 'Corinthians',
-    sigla = 'COR',
-    cidade = 'São Paulo',
-    pais = 'Brasil',
-    divisao = 1
-WHERE id_time = 11;
+('Corinthians', 'COR', 'São Paulo', 1, 1, 'Brasil', 'Série A'),
+('Flamengo', 'FLA', 'Rio de Janeiro', 1, 2, 'Brasil', 'Série A'),
+('São Paulo', 'SPFC', 'São Paulo', 1, 3, 'Brasil', 'Série A'),
+('Cruzeiro', 'CRU', 'Belo Horizonte', 1, 4, 'Brasil', 'Série A'),
+('Joinville', 'JEC', 'Joinville', 1, 5, 'Brasil', 'Série D');
