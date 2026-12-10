@@ -15,4 +15,12 @@ public interface TimeRepository extends JpaRepository<Time, Integer> {
             String sigla
     );
 
+    List<Time> findByCampeonato_IdOrderByNomeAsc(
+    Integer campeonatoId
+    );
+
+    long countByCampeonato_Id(Integer campeonatoId);
+
+   
+
 }

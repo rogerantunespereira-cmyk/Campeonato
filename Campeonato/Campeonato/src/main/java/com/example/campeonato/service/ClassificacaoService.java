@@ -1,10 +1,17 @@
+
 package com.example.campeonato.service;
 
 import com.example.campeonato.dto.response.ClassificacaoDTO;
+
+import com.example.campeonato.model.Campeonato;
 import com.example.campeonato.model.Partida;
 import com.example.campeonato.model.Time;
+
+import com.example.campeonato.repository.CampeonatoRepository;
 import com.example.campeonato.repository.PartidaRepository;
 import com.example.campeonato.repository.TimeRepository;
+
+import com.example.campeonato.config.RegrasCampeonato;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,36 +25,63 @@ import java.util.Map;
 @Service
 public class ClassificacaoService {
 
+    private final CampeonatoRepository campeonatoRepository;
     private final TimeRepository timeRepository;
     private final PartidaRepository partidaRepository;
 
-    // Construtor
     public ClassificacaoService(
+            CampeonatoRepository campeonatoRepository,
             TimeRepository timeRepository,
             PartidaRepository partidaRepository) {
 
+        this.campeonatoRepository = campeonatoRepository;
         this.timeRepository = timeRepository;
         this.partidaRepository = partidaRepository;
     }
 
-    // Calcula a classificação do campeonato
+    // Calcula a classificação do campeonato.
     @Transactional(readOnly = true)
     public List<ClassificacaoDTO> calcularClassificacao() {
 
-        // Busca todos os times cadastrados
-        List<Time> times = timeRepository.findAll();
+        // Busca o campeonato cadastrado.
+        List<Campeonato> campeonatos =
+                campeonatoRepository.findAll();
 
-        // Busca todas as partidas cadastradas
-        List<Partida> partidas = partidaRepository.findAll();
+        if (campeonatos.size() != 1) {
+            throw new IllegalStateException(
+                "O sistema precisa possuir exatamente um campeonato cadastrado."
+            );
+        }
 
-        // Cria um mapa com as estatísticas de cada time
+        Campeonato campeonato = campeonatos.get(0);
+
+        // Busca somente os cinco times desse campeonato.
+        List<Time> times =
+                timeRepository.findByCampeonato_IdOrderByNomeAsc(
+                    campeonato.getId()
+                );
+
+        // Confere a quantidade de equipes.
+        if (times.size() != RegrasCampeonato.QUANTIDADE_TIMES) {
+            throw new IllegalStateException(
+                "O campeonato precisa possuir exatamente cinco equipes."
+            );
+        }
+
+        // Busca somente as partidas do campeonato.
+        List<Partida> partidas =
+                partidaRepository.findByCampeonato_IdOrderByRodadaAsc(
+                    campeonato.getId()
+                );
+
+        // Cria um mapa com as estatísticas de cada equipe.
         Map<Integer, EstatisticasTime> tabela = new HashMap<>();
 
         for (Time time : times) {
             tabela.put(time.getId(), new EstatisticasTime(time));
         }
 
-        // Analisa somente as partidas que foram finalizadas
+        // Analisa somente as partidas finalizadas.
         for (Partida partida : partidas) {
 
             if (!"FINALIZADA".equalsIgnoreCase(partida.getStatus())) {
@@ -66,54 +100,60 @@ public class ClassificacaoService {
             Time mandante = partida.getTimeMandante();
             Time visitante = partida.getTimeVisitante();
 
+            if (mandante == null || visitante == null) {
+                throw new IllegalStateException(
+                    "Uma partida possui equipes não identificadas."
+                );
+            }
+
+            // Verifica se as equipes são diferentes.
             if (mandante.getId().equals(visitante.getId())) {
                 throw new IllegalStateException(
                     "Uma partida não pode ter o mesmo time como mandante e visitante."
                 );
             }
 
-            EstatisticasTime estatMandante = tabela.get(mandante.getId());
-            EstatisticasTime estatVisitante = tabela.get(visitante.getId());
+            // Busca as estatísticas de cada equipe.
+            EstatisticasTime estatMandante =
+                    tabela.get(mandante.getId());
+
+            EstatisticasTime estatVisitante =
+                    tabela.get(visitante.getId());
 
             if (estatMandante == null || estatVisitante == null) {
                 throw new IllegalStateException(
-                    "Um dos times da partida não está cadastrado no campeonato."
+                    "Um dos times da partida não pertence ao campeonato."
                 );
             }
 
-            // Atualiza os jogos realizados
+            // Atualiza os jogos realizados.
             estatMandante.jogos++;
             estatVisitante.jogos++;
 
-            // Atualiza os gols marcados e sofridos
+            // Atualiza gols marcados e sofridos.
             estatMandante.golsPro += golsMandante;
             estatMandante.golsContra += golsVisitante;
 
             estatVisitante.golsPro += golsVisitante;
             estatVisitante.golsContra += golsMandante;
 
-            // Verifica o resultado da partida
+            // Verifica o resultado da partida.
             if (golsMandante > golsVisitante) {
 
-                // Vitória do time mandante
                 estatMandante.vitorias++;
                 estatMandante.pontos += 3;
 
-                // Derrota do timevisitante
                 estatVisitante.derrotas++;
 
             } else if (golsVisitante > golsMandante) {
 
-                // Vitória do time visitante
                 estatVisitante.vitorias++;
                 estatVisitante.pontos += 3;
 
-                // Derrota do time mandante
                 estatMandante.derrotas++;
 
             } else {
 
-                // Empate
                 estatMandante.empates++;
                 estatVisitante.empates++;
 
@@ -122,11 +162,11 @@ public class ClassificacaoService {
             }
         }
 
-        // Transforma os valores do mapa em uma lista (ArrayList) para poder ordenar
+        // Transforma as estatísticas em uma lista.
         List<EstatisticasTime> classificacao =
                 new ArrayList<>(tabela.values());
 
-        // Ordena os times pelos critérios de classificação do campeonato
+        // Ordena conforme os critérios de classificação.
         classificacao.sort(
             Comparator.comparingInt(
                 (EstatisticasTime e) -> e.pontos
@@ -140,7 +180,8 @@ public class ClassificacaoService {
 
             .thenComparing(
                 Comparator.comparingInt(
-                    (EstatisticasTime e) -> e.golsPro - e.golsContra
+                    (EstatisticasTime e) ->
+                        e.golsPro - e.golsContra
                 ).reversed()
             )
 
@@ -152,18 +193,21 @@ public class ClassificacaoService {
 
             .thenComparing(
                 e -> e.time.getNome(),
-                Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)
+                Comparator.nullsLast(
+                    String.CASE_INSENSITIVE_ORDER
+                )
             )
         );
 
-        // Isso converte as estatísticas para DTOs ( Data Transfer Objects = Objetos de Transferência de Dados )
+        // Converte as estatísticas em DTOs.
         List<ClassificacaoDTO> resultado = new ArrayList<>();
 
         for (int i = 0; i < classificacao.size(); i++) {
 
             EstatisticasTime estat = classificacao.get(i);
 
-            Integer saldoGols = estat.golsPro - estat.golsContra;
+            Integer saldoGols =
+                    estat.golsPro - estat.golsContra;
 
             ClassificacaoDTO dto = new ClassificacaoDTO(
                 i + 1,
@@ -186,7 +230,7 @@ public class ClassificacaoService {
         return resultado;
     }
 
-    // Uma Classe auxiliar para guardar as estatísticas
+    // Armazena as estatísticas de cada equipe.
     private static class EstatisticasTime {
 
         private final Time time;

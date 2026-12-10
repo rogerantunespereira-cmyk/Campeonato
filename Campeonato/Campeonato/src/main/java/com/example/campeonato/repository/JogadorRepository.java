@@ -16,5 +16,19 @@ public interface JogadorRepository extends JpaRepository<Jogador, Integer> {
             String nome
     );
 
+    @EntityGraph(attributePaths = "time")
+    List<Jogador> findAllByOrderByNomeAsc();
+
+    @EntityGraph(attributePaths = "time")
+    List<Jogador> findByTime_IdOrderByNomeAsc(Integer timeId);
+
+
+    @EntityGraph(attributePaths = "time")
+    List<Jogador> findTop10ByTime_Campeonato_IdAndNomeContainingIgnoreCaseOrderByNomeAsc(
+    Integer campeonatoId,
+    String nome
+);
+
+
 }
 

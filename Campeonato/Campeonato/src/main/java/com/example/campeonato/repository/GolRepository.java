@@ -26,5 +26,8 @@ public interface GolRepository extends JpaRepository<Gol, Integer> {
     // Isso verifica se uma partida já possui gols registrados
     boolean existsByPartida_Id(Integer partidaId);
 
+    // Isso verifica se um jogador já possui gols registrados
+    boolean existsByJogador_Id(Integer jogadorId);
+
 }
 

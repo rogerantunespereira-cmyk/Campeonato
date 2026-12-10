@@ -30,6 +30,10 @@ public class Time {
     @JoinColumn(name = "id_tecnico", unique = true)
     private Tecnico tecnico;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_estadio")
+    private Estadio estadio;
+
     public Time() {
     }
 
@@ -58,6 +62,10 @@ public class Time {
         return tecnico;
     }
 
+    public Estadio getEstadio() {
+    return estadio;
+    }
+
     // Os Setters
     public void setNome(String nome) {
         this.nome = nome;
@@ -77,5 +85,9 @@ public class Time {
 
     public void setTecnico(Tecnico tecnico) {
         this.tecnico = tecnico;
+    }
+
+    public void setEstadio(Estadio estadio) {
+        this.estadio = estadio;
     }
 }

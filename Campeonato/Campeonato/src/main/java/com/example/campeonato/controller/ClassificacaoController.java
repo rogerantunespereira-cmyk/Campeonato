@@ -1,4 +1,3 @@
-
 package com.example.campeonato.controller;
 
 import com.example.campeonato.dto.response.ClassificacaoDTO;
