@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campeonato</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tela">
+
+  <header id="topo" data-pagina="inicio"></header>
+
+  <main class="home">
+
+    <section>
+      <h2>artilheiros do campeonato</h2>
+      <div class="caixa">
+        <ol class="artilheiros" id="lista-artilheiros">
+          <li class="carregando">carregando...</li>
+        </ol>
+        <a class="ver-mais" href="tabela.html#artilharia">ver artilharia completa →</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>tabela</h2>
+      <div class="caixa">
+        <table>
+          <thead><tr><th>#</th><th>Time</th><th>Pts</th></tr></thead>
+          <tbody id="tabela-resumo">
+            <tr><td colspan="3" class="carregando">carregando...</td></tr>
+          </tbody>
+        </table>
+        <a class="ver-mais" href="tabela.html">tabela completa →</a>
+      </div>
+    </section>
+
+    <section class="direita">
+      <div>
+        <h2>últimas notícias</h2>
+        <div class="caixa" id="caixa-noticias">
+          <p class="carregando">carregando...</p>
+        </div>
+      </div>
+
+      <div>
+        <h2>entrevistas - podcast</h2>
+        <a class="caixa chamada" href="podcast.html">ouvir agora</a>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

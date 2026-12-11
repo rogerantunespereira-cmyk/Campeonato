@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabela</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tela">
+
+  <header id="topo" data-pagina="tabela"></header>
+
+  <main class="painel">
+    <h1>Classificação</h1>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Time</th>
+            <th class="num" title="Jogos">J</th>
+            <th class="num" title="Vitórias">V</th>
+            <th class="num" title="Empates">E</th>
+            <th class="num" title="Derrotas">D</th>
+            <th class="num" title="Gols pró">GP</th>
+            <th class="num" title="Gols contra">GC</th>
+            <th class="num" title="Saldo de gols">SG</th>
+            <th title="Pontos">Pts</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela">
+          <tr><td colspan="10" class="carregando">carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:10px">Desempate: vitórias, saldo de gols e gols marcados.</p>
+
+    <h2 id="artilharia">Artilharia</h2>
+    <table>
+      <thead><tr><th>#</th><th>Jogador</th><th>Time</th><th>Gols</th></tr></thead>
+      <tbody id="corpo-artilharia">
+        <tr><td colspan="4" class="carregando">carregando...</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <a class="voltar" href="corpo.html">clique aqui para voltar</a>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/tabela.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tela">
+
+  <header id="topo" data-pagina="jogos"></header>
+
+  <main class="painel">
+    <div class="cabecalho-painel">
+      <h1>Jogos</h1>
+      <div class="filtros">
+        <select id="filtro-time" aria-label="Filtrar por time">
+          <option value="">Todos os times</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="rodadas" id="rodadas"></div>
+
+    <div class="grade jogos" id="grade-jogos">
+      <p class="carregando">carregando...</p>
+    </div>
+  </main>
+
+  <a class="voltar" href="corpo.html">clique aqui para voltar</a>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/jogos.js"></script>
+</body>
+</html>

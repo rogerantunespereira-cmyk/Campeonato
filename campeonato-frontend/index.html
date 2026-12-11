@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bem-vindo ao clube</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="entrada">
+  <main class="telakkk">
+    <h1>Bem-Vindo ao clube!</h1>
+
+    <div class="con">
+
+      <!-- Já logado -->
+      <div class="card-login escondido" id="ja-logado">
+        <p id="texto-logado"></p>
+        <a class="botao" href="corpo.html">Continuar</a>
+        <button type="button" class="botao-sec" id="trocar-conta">Sair e entrar com outra conta</button>
+      </div>
+
+      <!-- Login / cadastro -->
+      <div class="card-login" id="card-acesso">
+        <div class="abas">
+          <button type="button" class="ativa" data-aba="login">Entrar</button>
+          <button type="button" data-aba="cadastro">Criar conta</button>
+        </div>
+
+        <div class="mensagem escondido" id="mensagem"></div>
+
+        <form id="form-login">
+          <input type="email" name="email" placeholder="email" autocomplete="email" required>
+          <input type="password" name="senha" placeholder="senha" autocomplete="current-password" required>
+          <button type="submit" class="botao">Entrar</button>
+        </form>
+
+        <form id="form-cadastro" class="escondido">
+          <input type="text" name="nome" placeholder="nome" maxlength="120" autocomplete="name" required>
+          <input type="email" name="email" placeholder="email" autocomplete="email" required>
+          <input type="password" name="senha" placeholder="senha (mínimo 8 caracteres)" minlength="8"
+                 autocomplete="new-password" required>
+          <select name="timeFavoritoId" id="select-time">
+            <option value="">time do coração (opcional)</option>
+          </select>
+          <button type="submit" class="botao">Criar conta</button>
+        </form>
+      </div>
+
+      <a class="botao" href="corpo.html">Campeonatos (Ao Vivo)</a>
+
+      <div class="btns">
+        <a href="tabela.html">Ver a tabela do campeonato</a>
+        <a href="jogos.html">Ver os próximos jogos</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

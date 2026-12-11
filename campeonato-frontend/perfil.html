@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu perfil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tela">
+
+  <header id="topo" data-pagina="perfil"></header>
+
+  <main class="painel">
+    <h1>Meu perfil</h1>
+
+    <div class="admin-grade" id="conteudo-perfil">
+      <div class="caixa-clara">
+        <h3>Dados da conta</h3>
+        <dl class="dados-perfil" id="dados"></dl>
+        <div class="botoes" style="margin-top:16px">
+          <a class="botao-sec escondido" id="link-admin" href="admin.html" style="text-decoration:none">Administração</a>
+          <button type="button" class="botao-sec botao-perigo" id="sair-perfil">Sair da conta</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="caixa-clara">
+          <h3>Alterar nome</h3>
+          <form id="form-nome">
+            <div class="mensagem escondido" id="msg-nome"></div>
+            <input type="text" name="nome" id="campo-nome" maxlength="100" required>
+            <div><button type="submit" class="botao">Salvar nome</button></div>
+          </form>
+        </div>
+
+        <div class="caixa-clara">
+          <h3>Time do coração</h3>
+          <form id="form-time">
+            <div class="mensagem escondido" id="msg-time"></div>
+            <select name="timeId" id="campo-time">
+              <option value="">Nenhum</option>
+            </select>
+            <div><button type="submit" class="botao">Salvar time</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <a class="voltar" href="corpo.html">clique aqui para voltar</a>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>

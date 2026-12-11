@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogadores</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tela">
+
+  <header id="topo" data-pagina="jogadores"></header>
+
+  <main class="painel">
+    <div class="cabecalho-painel">
+      <h1 id="titulo">Jogadores</h1>
+      <div class="filtros">
+        <select id="filtro-time" aria-label="Filtrar por time">
+          <option value="">Todos os times</option>
+        </select>
+        <input type="text" id="filtro-nome" placeholder="filtrar pelo nome" aria-label="Filtrar pelo nome">
+      </div>
+    </div>
+
+    <div id="lista-jogadores">
+      <p class="carregando">carregando...</p>
+    </div>
+  </main>
+
+  <a class="voltar" href="times.html">clique aqui para voltar</a>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/jogadores.js"></script>
+</body>
+</html>

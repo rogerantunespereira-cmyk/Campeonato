@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tela">
+
+  <header id="topo" data-pagina="admin"></header>
+
+  <main class="painel">
+    <h1>Administração</h1>
+
+    <div id="sem-permissao" class="escondido">
+      <p class="erro-carga">Esta área é só para administradores.</p>
+    </div>
+
+    <div id="area-admin" class="escondido">
+      <div class="abas-admin">
+        <button type="button" class="ativa" data-aba="partidas">Partidas</button>
+        <button type="button" data-aba="jogadores">Jogadores</button>
+        <button type="button" data-aba="noticias">Notícias</button>
+        <button type="button" data-aba="campeonato">Campeonato</button>
+      </div>
+
+      <!-- PARTIDAS -->
+      <section data-secao="partidas">
+        <p class="sub">Finalize as partidas informando os gols. O placar é calculado a partir deles.</p>
+        <div class="rodadas" id="rodadas-admin"></div>
+        <div class="lista-admin" id="lista-partidas"></div>
+      </section>
+
+      <!-- JOGADORES -->
+      <section data-secao="jogadores" class="escondido">
+        <div class="admin-grade">
+          <div>
+            <div class="filtros" style="margin-bottom:10px">
+              <select id="filtro-time-jogadores" aria-label="Filtrar por time">
+                <option value="">Todos os times</option>
+              </select>
+            </div>
+            <div class="lista-admin" id="lista-jogadores"></div>
+          </div>
+
+          <div class="caixa-clara">
+            <h3 id="titulo-form-jogador">Novo jogador</h3>
+            <form id="form-jogador">
+              <div class="mensagem escondido" id="msg-jogador"></div>
+              <input type="hidden" name="id">
+              <label class="campo">Nome
+                <input type="text" name="nome" required>
+              </label>
+              <div class="form-grade">
+                <label class="campo">Nascimento
+                  <input type="date" name="dataNascimento" required>
+                </label>
+                <label class="campo">Camisa
+                  <input type="number" name="numeroCamisa" min="1" max="99" required>
+                </label>
+                <label class="campo">Posição
+                  <select name="posicao" required>
+                    <option value="">escolha</option>
+                    <option>Goleiro</option>
+                    <option>Zagueiro</option>
+                    <option>Lateral</option>
+                    <option>Volante</option>
+                    <option>Meia</option>
+                    <option>Atacante</option>
+                  </select>
+                </label>
+                <label class="campo">Time
+                  <select name="timeId" id="select-time-jogador" required>
+                    <option value="">escolha</option>
+                  </select>
+                </label>
+              </div>
+              <div class="botoes">
+                <button type="submit" class="botao">Salvar</button>
+                <button type="button" class="botao-sec" id="limpar-jogador">Limpar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTÍCIAS -->
+      <section data-secao="noticias" class="escondido">
+        <div class="admin-grade">
+          <div class="lista-admin" id="lista-noticias"></div>
+
+          <div class="caixa-clara">
+            <h3 id="titulo-form-noticia">Nova notícia</h3>
+            <form id="form-noticia">
+              <div class="mensagem escondido" id="msg-noticia"></div>
+              <input type="hidden" name="id">
+              <label class="campo">Título
+                <input type="text" name="titulo" maxlength="180" required>
+              </label>
+              <label class="campo">Resumo
+                <input type="text" name="resumo" maxlength="300">
+              </label>
+              <label class="campo">Conteúdo
+                <textarea name="conteudo" required></textarea>
+              </label>
+              <div class="form-grade">
+                <label class="campo">Imagem (URL)
+                  <input type="url" name="imagemUrl" maxlength="500" placeholder="https://...">
+                </label>
+                <label class="campo">Fonte (URL)
+                  <input type="url" name="fonteUrl" maxlength="500" placeholder="https://...">
+                </label>
+                <label class="campo">Time relacionado
+                  <select name="timeId" id="select-time-noticia">
+                    <option value="">nenhum</option>
+                  </select>
+                </label>
+                <label class="campo">Data de publicação
+                  <input type="datetime-local" name="dataPublicacao">
+                </label>
+              </div>
+              <label class="campo check">
+                <input type="checkbox" name="publicada" checked> Publicada (desmarque para rascunho)
+              </label>
+              <div class="botoes">
+                <button type="submit" class="botao">Salvar</button>
+                <button type="button" class="botao-sec" id="limpar-noticia">Limpar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAMPEONATO -->
+      <section data-secao="campeonato" class="escondido">
+        <div class="admin-grade">
+          <div class="caixa-clara">
+            <h3 id="titulo-form-campeonato">Campeonato</h3>
+            <form id="form-campeonato">
+              <div class="mensagem escondido" id="msg-campeonato"></div>
+              <input type="hidden" name="id">
+              <label class="campo">Nome
+                <input type="text" name="nome" required>
+              </label>
+              <div class="form-grade">
+                <label class="campo">Ano
+                  <input type="number" name="ano" min="1900" max="2100" required>
+                </label>
+                <label class="campo">Formato
+                  <select name="formato" required>
+                    <option value="PONTOS_CORRIDOS">Pontos corridos</option>
+                  </select>
+                </label>
+                <label class="campo">Status
+                  <select name="status" required>
+                    <option value="NAO_INICIADO">Não iniciado</option>
+                    <option value="EM_ANDAMENTO">Em andamento</option>
+                    <option value="FINALIZADO">Finalizado</option>
+                  </select>
+                </label>
+                <span></span>
+                <label class="campo">Início
+                  <input type="date" name="dataInicio">
+                </label>
+                <label class="campo">Fim
+                  <input type="date" name="dataFim">
+                </label>
+              </div>
+              <div><button type="submit" class="botao">Salvar campeonato</button></div>
+            </form>
+          </div>
+
+          <div class="caixa-clara">
+            <h3>Gerar calendário</h3>
+            <form id="form-calendario">
+              <div class="mensagem escondido" id="msg-calendario"></div>
+              <p style="font-size:.85rem">
+                Cria as 20 partidas (10 rodadas, uma por semana) a partir da data da 1ª rodada.
+                Só funciona uma vez e exige os 5 times com estádio cadastrado.
+              </p>
+              <label class="campo">Data e hora da 1ª rodada
+                <input type="datetime-local" name="dataPrimeiraRodada" required>
+              </label>
+              <div><button type="submit" class="botao">Gerar calendário</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <a class="voltar" href="corpo.html">clique aqui para voltar</a>
+
+</div>
+
+<!-- Modal para finalizar partida -->
+<div class="fundo-modal escondido" id="modal-finalizar">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+    <h3 id="titulo-modal">Finalizar partida</h3>
+    <p id="info-modal" style="font-size:.85rem"></p>
+    <div class="placar-previa" id="placar-previa">0 x 0</div>
+
+    <div class="mensagem escondido" id="msg-finalizar"></div>
+    <div id="linhas-gols"></div>
+
+    <div class="botoes" style="margin-top:12px">
+      <button type="button" class="botao-sec" id="adicionar-gol">+ adicionar gol</button>
+      <span style="flex:1"></span>
+      <button type="button" class="botao-sec" id="cancelar-finalizar">Cancelar</button>
+      <button type="button" class="botao" style="width:auto;padding:9px 18px" id="confirmar-finalizar">Finalizar partida</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
