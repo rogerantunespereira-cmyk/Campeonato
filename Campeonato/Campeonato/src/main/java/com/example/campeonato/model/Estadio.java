@@ -11,8 +11,8 @@ public class Estadio {
     @Column(name = "id_estadio")
     private Integer id;
 
-    @Column(name = "nome_estadio", nullable = false)
-    private String nome;
+    @Column(name = "nome")
+    private String nomeEstadio;
 
     @Column(name = "cidade", nullable = false)
     private String cidade;
@@ -29,8 +29,8 @@ public class Estadio {
         return id;
     }
 
-    public String getNome() {
-        return nome;
+    public String getNomeEstadio() {
+        return nomeEstadio;
     }
 
     public String getCidade() {
@@ -42,8 +42,8 @@ public class Estadio {
     }
 
     // Os Setters
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setNomeEstadio(String nomeEstadio) {
+        this.nomeEstadio = nomeEstadio;
     }
 
     public void setCidade(String cidade) {

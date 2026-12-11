@@ -134,7 +134,7 @@ public class PartidaService {
         Time visitante = partida.getTimeVisitante();
 
         String nomeEstadio = partida.getEstadio() != null
-                ? partida.getEstadio().getNome()
+                ? partida.getEstadio().getNomeEstadio()
                 : null;
 
         return new PartidaConsultaDTO(

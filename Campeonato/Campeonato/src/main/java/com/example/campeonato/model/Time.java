@@ -11,7 +11,7 @@ public class Time {
     @Column(name = "id_time")
     private Integer id;
 
-    @Column(name = "nome_time", nullable = false)
+    @Column(name = "nome")
     private String nome;
 
     @Column(name = "sigla")
