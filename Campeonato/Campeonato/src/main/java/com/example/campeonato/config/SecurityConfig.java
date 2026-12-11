@@ -1,4 +1,3 @@
-
 package com.example.campeonato.config;
 
 import com.example.campeonato.model.Usuario;
