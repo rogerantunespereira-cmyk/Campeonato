@@ -21,8 +21,8 @@ public class Campeonato {
     @Column(name = "formato", nullable = false)
     private String formato = "PONTOS_CORRIDOS";
 
-    @Column(name = "status", nullable = false)
-    private String status = "NAO_INICIADO";
+    @Column(name = "status_campeonato", nullable = false)
+    private String status;
 
     @Column(name = "data_inicio")
     private LocalDate dataInicio;

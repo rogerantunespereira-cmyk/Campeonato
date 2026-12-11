@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "Campeonato",
+			"path": "../../../Desktop/Campeonato/Campeonato"
+		},
+		{
+			"name": "campeonato-frontend",
+			"path": "../../../Desktop/campeonato-frontend"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "campeonato-frontend"
+	}
+}
